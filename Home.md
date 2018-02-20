@@ -165,7 +165,7 @@ Cette page liste toutes les annonces de l'utilisateur connecté. Pour chaque ann
 
 ***
 
-### Gestion du compte : Modification ou Suppression d'une annonce
+### Gestion du compte : Modification et Suppression d'une annonce
 
 >**Fichiers concernés** :
 > - `compte/mesannonces/modify.php`
