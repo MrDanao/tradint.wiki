@@ -9,8 +9,8 @@ Le site est principalement codé en HTML, PHP, CSS (Bootstrap) et JavaScript.
 ## Base de données
 ### Schéma conceptuel
 ![schéma conceptuel de donnée](https://raw.githubusercontent.com/MrDanao/tradint/master/bdd_backup/schema.png)
-### Script SQL de la création de la base de données
-[Voir le code source du script SQL.](https://github.com/MrDanao/tradint/blob/master/bdd_backup/backup_database_for_phpmyadmin.sql)
+### Script SQL de création de la base de données
+[Voir le code source du script SQL.](https://github.com/MrDanao/tradint/blob/master/bdd_backup/sql_script_build_db_from_scratch.sql)
 ## Fonctions PHP
 >**Fichier concerné** : `includes/functions.php`
 >
