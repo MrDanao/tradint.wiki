@@ -10,7 +10,8 @@ Le site est principalement codé en HTML, PHP, CSS (Bootstrap) et JavaScript.
 ### Schéma conceptuel
 ![schéma conceptuel de donnée](https://raw.githubusercontent.com/MrDanao/tradint/master/bdd_backup/schema.png)
 ### Script SQL de création de la base de données
-[Voir le code source du script SQL.](https://github.com/MrDanao/tradint/blob/master/bdd_backup/sql_script_build_db_from_scratch.sql)
+[Voir le code source du script SQL.](https://github.com/MrDanao/tradint/blob/master/bdd_backup/sql_script_build_db_from_scratch.sql)   
+Ce script SQL met en place la base de données `tradint` sans données additionnelles.
 ## Fonctions PHP
 >**Fichier concerné** : `includes/functions.php`
 >
