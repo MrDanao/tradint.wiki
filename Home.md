@@ -47,6 +47,8 @@ Ce fichier rassemble la plupart des fonctions PHP utilisées dans l'ensemble de 
 
 Cette page est la couverture du site Trad'INT.
 
+***
+
 ### Accueil
 
 >**Fichier concerné** : `accueil.php`
@@ -63,12 +65,16 @@ Un moteur de recherche d'annonce figure également dans l'accueil. Il permet de 
 > La fonction `recherche()` est utilisée. Cette fonction redirige l'utilisateur dans la page `recherche.php` avec une URL contenant les variables associées aux critères de recherche. Ces variables sont récupérées avec `GET`.
 > Le critère par titre impose que la chaîne de caractères renseignée doit être présent dans un enregistrement de la base de données : `LIKE %chassures%`.
 
+***
+
 ### Recherche
 
 >**Fichier concerné** : `recherche.php`
 
 Cette page est dédiée au moteur de recherche d'annonce. Sa structure est presque semblable à la page d'accueil.
 > La fonction `recherche()` est utilisée.
+
+***
 
 ### Inscription
 
@@ -88,6 +94,8 @@ Cette page permet à un internaute de s'inscrire sur Trad'INT. Les informations 
 Si une session utilisateur est déjà établie, alors l'utilisateur qui tentera d'accéder à cette page sera redirigé vers la page d'accueil.
 > La fonction `isLogged()` est vérifiée au tout début du code PHP de la page.
 
+***
+
 ### Connexion
 
 >**Fichier concerné** : `connexion/index.php`
@@ -104,6 +112,8 @@ Cette page permet à un internaute de se connecter à l'aide de son pseudo et mo
  Si une session utilisateur est déjà établie, alors l'utilisateur qui tentera d'accéder à cette page sera redirigé vers la page d'accueil.
 > La fonction `isLogged()` est vérifiée au tout début du code PHP de la page.
 
+***
+
 ### Poster une annonce
 
 >**Fichier concerné** : `poster/index.php`
@@ -114,6 +124,8 @@ Cette page permet à un utilisateur connecté de poster une nouvelle annonce. Le
 Si une session utilisateur n'est pas établie, alors l'utilisateur qui tentera d'accéder à cette page sera redirigé vers la page de connexion.
 > La fonction `isLogged()` est vérifiée au tout début du code PHP de la page.
 
+***
+
 ### Annonce
 
 >**Fichier concerné** : `annonce.php`
@@ -123,6 +135,8 @@ Cette page est la fiche dédiée à une annonce. Elle y présente le titre, les 
 
 Un bouton figure en-dessous de l'annonce afin de montrer les cordonnées du vendeur uniquement si l'internaute est connecté.
 > Cette vérification est faite avec la fonction `isLogged()`.
+
+***
 
 ### Gestion du compte : Paramètres
 
@@ -140,12 +154,16 @@ Cette page offre la possibilité à l'utilisateur connecté de changer sa locali
 Si une session utilisateur n'est pas établie, alors l'utilisateur qui tentera d'accéder à cette page sera redirigé vers la page de connexion. Cette vérification est effectué dans toute la partie Gestion du compte.
 > La fonction `isLogged()` est vérifiée au tout début du code PHP de la page.
 
+***
+
 ### Gestion du compte : Mes annonces
 
 >**Fichier concerné** : `compte/mesannonces/index.php`
 
 Cette page liste toutes les annonces de l'utilisateur connecté. Pour chaque annonce, un bouton Supprimer et Modifier apparaissent.
 > La fonction `showUserAnnonce()` est utilisée. Elle inclut également un navigateur de page. 
+
+***
 
 ### Gestion du compte : Modification ou Suppression d'une annonce
 
