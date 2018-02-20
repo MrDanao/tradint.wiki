@@ -9,6 +9,7 @@ Le site est principalement codé en HTML, PHP, CSS (Bootstrap) et JavaScript.
 >**Fichier concerné** : `includes/functions.php`
 >
 Ce fichier rassemble la plupart des fonctions PHP utilisées dans l'ensemble de ce site Web. Le tableau suivant rappelle le nom des fonctions et leur objectif :
+
 |Nom de la fonction|Paramètre(s)|Valeur(s) retournée(s)|Objectif|Description|
 |--|--|--|--|--|
 |`isLogged()`|Aucuns|`true` ou `false`|Détermine si une session utilisateur est en cours.|Lorsque l'utilisateur se connecte avec succès, le nom de l'utilisateur est stocké dans la variable `$_SESSION['pseudo']`. Cette fonction détermine qu'une session est établie si `isset($_SESSION['pseudo'])`|
@@ -149,8 +150,8 @@ Cette page liste toutes les annonces de l'utilisateur connecté. Pour chaque ann
 ### Gestion du compte : Modification ou Suppression d'une annonce
 
 >**Fichiers concernés** :
-> -- `compte/mesannonces/modify.php`
-> -- `compte/mesannonces/delete.php`
+> - `compte/mesannonces/modify.php`
+> - `compte/mesannonces/delete.php`
 
 Lors de la suppression d'une annonce, toutes ses photos sont supprimées du serveur ainsi que l'enregistrement de la base de données.
 > La fonction `rmAnnonce()` est utilisée. La suppression d'une annonce fait appel à l'ajout de la référence de l'annonce dans l'URL : `delete.php?ref=1234`.
