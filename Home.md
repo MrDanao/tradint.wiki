@@ -2,9 +2,15 @@
 ## Présentation
 Ce site Web est le résultat du produit à fournir dans le cadre du projet de base de données de la FIPA de Télécom SudParis.
 
-Ce site permet la vente, l'achat, l'échange et le don d'objets entre les étudiants et personnels du campus de TMSP. Il est inspiré du principe de Leboncoin. Etant un Minimal Viable Product, ce site n'a pas pour objectif d'être mis en production (pour le moment...).
+Ce site permet la vente, l'achat, l'échange et le don d'objets entre les étudiants et le personnel du campus de TMSP. Il est inspiré du principe de Leboncoin. Etant un Minimal Viable Product, ce site n'a pas pour objectif d'être mis en production (pour le moment...).
 
-Le site est principalement codé en HTML, PHP, CSS (Bootstrap) et JavaScript. 
+Le site est principalement codé en HTML, PHP, CSS (Bootstrap) et JavaScript.
+
+## Base de données
+### Schéma conceptuel
+![schéma conceptuel de donnée](https://raw.githubusercontent.com/MrDanao/tradint/master/bdd_backup/schema.png)
+### Script SQL de la création de la base de données
+[Voir le code source du script SQL.](https://github.com/MrDanao/tradint/blob/master/bdd_backup/backup_database_for_phpmyadmin.sql)
 ## Fonctions PHP
 >**Fichier concerné** : `includes/functions.php`
 >
@@ -17,12 +23,12 @@ Ce fichier rassemble la plupart des fonctions PHP utilisées dans l'ensemble de 
 |`checkUserInexistance()`|`$new_user`|`true` ou `false`|Vérifie l’inexistence d'un utilisateur Trad'INT dans la base de données.|Utilise une requête SQL de type SELECT pour vérifier l'existence de `$new_user` dans la base de données. Cette fonction est notamment utilisée pour la page d'inscription et de connexion.|
 |`HashAndSalting()`|`$passwd_clair`|Une liste contenant le mot de passe haché sécurisé et son salt associé : `array($hashed_passwd, $salt)`|Hache un mot de passe et génère un salt.|Hache un mot de passe renseigné en clair en paramètre, de façon sécurisée, et génère un salt associé à l'aide de la fonction `password_hash()`. Cette fonction est utilisée dans la page d'inscription.|
 |`insertUserDB()`|`$pseudo`, `$email`, `$phone`, `$localisation`, `$passwd`|`true` ou `false`|Crée un nouvel utilisateur Trad'INT.|Ajoute un nouvel utilisateur dans la base de données. Les variables indiquées en paramètres proviennent du formulaire d'inscription. Un mot de passe sécurisé et un salt sont créés à l'aide de `HashAndSalting()`. Cette fonction est utilisée dans la page d'inscription.|
-|`rmUser()`|`$pseudo`|`true` ou `false`|Supprime un utilisateur Trad'INT.|Supprime toutes les images associées aux annonces de l'utilisateur, toutes les annonces associées à l'utilisateur et son identifiant et coordonnées de la base de données. Cette fonction est utilisée dans la page des paramètres du compte utilisateur. Il a la possibilité de supprimer son compte.|
+|`rmUser()`|`$pseudo`|`true` ou `false`|Supprime un utilisateur Trad'INT.|Supprime toutes les images associées aux annonces de l'utilisateur, toutes les annonces associées à l'utilisateur et son identifiant et coordonnées de la base de données. Cette fonction est utilisée dans la page des paramètres du compte utilisateur où l'utilisateur a la possibilité de supprimer son compte.|
 |`checkPassword()`|`$pseudo`, `$passwd_clair`|`true` ou `false`|Vérifie la validité du mot de passe d'un utilisateur par rapport à la base de données.|Récupère le salt associé à l'utilisateur. Hache le mot de passe renseigné en clair avec la fonction `password_hash()` en utilisant le salt récupéré. L'authentification est valide si le mot de passe haché correspond à celui stocké dans la base de données. Cette fonction est utilisée dans la page de connexion, dans les modules de changement de mot de passe et de suppression d'un compte utilisateur.|
 |`changePassword()`|`$pseudo`, `$new_passwd`, `$new_passwd_confirm`|`true` ou `false`|Change le mot de passe d'un utilisateur.|Appelle `HashAndSalting()` et insère le nouveau mot de passe d'un utilisateur dans la base de données. Cette fonction est utilisée dans le module de changement de mot de passe dans la page des paramètres du compte utilisateur.|
 |`connectUser()`|`$pseudo`, `$passwd_clair`|`true` ou `false`|Connecte un utilisateur (session).|Appelle les fonctions `checkUserInexistence()` et `checkPassword()` pour valider les bons identifiants renseignés dans la page de connexion.|
 |`showAccueilAnnonce()`|Aucuns|Code HTML avec `echo`.|Affiche les dernières annonces postées et un navigateur de page.|Le début de la fonction récupère toutes les bonnes valeurs permettant une bonne pagination. Ensuite, elle récupère les dernières annonces par tranche (page) via une requête SQL. Cette fonction est utilisée dans la page d'accueil.|
-|`showAnnonce()`|Aucuns|Code HTML avec `echo`.|Affiche une page dédiée à une annonce.|Via une requête SQL, toutes les coordonnées et images associées à l'annonce sont récupérés.|
+|`showAnnonce()`|Aucuns|Code HTML avec `echo`.|Affiche une page dédiée à une annonce.|Via une requête SQL, toutes les coordonnées et images associées à l'annonce sont récupérées.|
 |`isPhoto()`|`$photo`|String|Retourne le nom du fichier photo si le fichier existe.|Lors de l'ajout d'une annonce, la photo2 et photo3 sont facultatives. Si elles sont uploadées, alors la fonction retourne le nom du fichier, sinon la chaîne de caractère `"NULL"`. Cette distinction permettra à la fonction `addAnnonce()` de savoir si un fichier photo doit être uploadé et stocké dans le serveur et la base de données.|
 |`UploadInsertPhoto()`|`$photo`, `$id`, `$number`, `$link`|`true` ou `false`|Stocke une photo dans le serveur, met à jour les images associées à une annonce de la base de données.|Lors de l'ajout d'annonce ou modification d'une annonce, cette fonction stocke l'image dans le serveur. Selon l'identifiant de l'annonce et le format de la l'image (png ou jpg), le nom du fichier photo stocké possède une syntaxe particulière : `<$id>_p<$number>.<png/jpg>`. Le paramètre `$link` permet seulement de modifier un chemin relatif en fonction du répertoire courant à partir duquel la fonction est appelée.|
 |`addAnnonce()`|`$utilisateur`, `$titre`, `$typeAnnonce`, `$categorie`, `$description`, `$prix`, `$photo1`, `$photo2`, `$photo3`|Redirection `header()` ou message de debug.|Ajoute une nouvelle annonce.|Ajoute une nouvelle annonce dans la base de données et stocke les images uploadées dans le serveur via la fonction `UploadInsertPhoto()`. Cette fonction est utilisée dans la page pour poster une annonce.|
@@ -31,7 +37,7 @@ Ce fichier rassemble la plupart des fonctions PHP utilisées dans l'ensemble de 
 |`isFileUp()`|`$filePhoto`|Type `file` ou string `"NULL"`.|Détermine si un fichier photo est uploadé.|Si une photo2 ou photo3 n'est pas uploadée alors la fonction retourne le string `"NULL"`. Ce string est utilisé pour compléter les requêtes SQL.|
 |`usedForSearch()`|`$critere`|String|Complète une variable qui sera utilisée dans l'URL (GET).|Cette fonction est utilisée dans le module de recherche d'annonce. Les critères de recherche n'étant pas tous obligatoires, si un champ tel que Catégorie n'est pas précisé, alors la variable contiendra le string `"%"` qui sera utilisé dans la requête SQL.|
 |`recherche()`|`$getRecherche`, `$getCategorie`, `$getTypeAnnonce`, `$getLocalisation`|Code HTML avec `echo`.|Affiche les annonces correspondant aux critères de recherche.|Cette fonction est utilisée dans le module de recherche d'annonce du site. Elle récupère les variables contenues dans l'URL (GET) et effectue une requête SQL récupérant toutes les annonces répondant aux critères de recherche. La fonction ajoute en plus au navigateur de page.|
-|`showOptions()`|`$table`|Code HTML avec `echo`|Liste dynamiquement les différentes options.|Certains formulaires du site contiennent les listes Catégories, Localisation et Type d'Annonce. Cette fonction permet de générer le code HTML `<select><option>`.|
+|`showOptions()`|`$table`|Code HTML avec `echo`|Liste dynamiquement les différentes options.|Certains formulaires du site contiennent les listes Catégories, Localisation et Type d'Annonce. Cette fonction permet de générer le code HTML `<select><option>` en fonction du contenu des tables de la base de données.|
 |`showOptionsModify()`|`$table`, `$selected`|Code HTML avec `echo`.|Liste dynamiquement les différentes options et positionne directement l'élément selectionné par défaut.|Certains formulaires du site contiennent les listes Catégories, Localisation et Type d'Annonce. Cette fonction permet de générer le code HTML `<select><option>` avec l'attribut `selected` en fonction de informations de la base de données.|
 |`getDataAnnonce()`|`$pseudo`, `$reference`|Liste de variables : `array($nom, $description, $typeAnnonce, $typeAnnonceID, $categorie, $categorieID, $prix, $photo1, $photo2, $photo3)`.|Récupère les données d'une annonce.|Cette fonction est utilisée dans la page de modification d'une annonce qui nécessite toutes les données d'une annonce.|
 |`modAnnonce()`|`$reference`, `$titre`, `$typeAnnonce`, `$categorie`, `$description`, `$prix`|Redirection `header()` ou message de debug.|Modifier une annonce.|Le contenu des paramètres provient du formulaire de modification d'annonce. Cette fonction est utilisée dans la page de modification d'une annonce.|
@@ -53,17 +59,17 @@ Cette page est la couverture du site Trad'INT.
 
 >**Fichier concerné** : `accueil.php`
 
-Cette page fait office d'accueil pour le site. Elle inclut une barre de navigation tout en haut de l'écran permettant d'être redirigé vers cet accueil et la page permettant de poster une annonce. cette barre est présente sur l'ensemble des pages du site Trad'INT. Des redirections sont ajoutées en fonction de l'état d'une session utilisateur :
+Cette page fait office d'accueil pour le site. Elle inclut une barre de navigation tout en haut de l'écran permettant d'être redirigé vers cet accueil et la page permettant de poster une annonce. Cette barre est présente sur l'ensemble des pages du site Trad'INT. Des redirections sont ajoutées en fonction de l'état d'une session utilisateur :
 * Si aucun utilisateur n'est connecté : redirections vers les pages d'inscription et connexion.
 * Si un utilisateur est connecté : redirection vers son gestionnaire de compte et d'annonce et un bouton de déconnexion.
 > La fonction `isLogged()` est exploitée pour vérifier l’existence d'une session utilisateur.
 
-Enfin, les annonces postées sont affichées et triées par date d'ajout (les plus récents en premier). Le nombre d'annonces affichées est délimité par un navigateur de page.
+Enfin, les annonces postées sont affichées et triées par date d'ajout (les plus récentes en premier). Le nombre d'annonces affichées est délimité par un navigateur de page.
 > La fonction `showAccueilAnnonce()` est exploitée ici.
 
 Un moteur de recherche d'annonce figure également dans l'accueil. Il permet de rechercher des annonces selon plusieurs critères : le titre, la catégorie, la localisation et le type d'annonce.
 > La fonction `recherche()` est utilisée. Cette fonction redirige l'utilisateur dans la page `recherche.php` avec une URL contenant les variables associées aux critères de recherche. Ces variables sont récupérées avec `GET`.
-> Le critère par titre impose que la chaîne de caractères renseignée doit être présent dans un enregistrement de la base de données : `LIKE %chassures%`.
+> Le critère par titre impose que la chaîne de caractères renseignée doit être présent dans un enregistrement de la base de données : `LIKE %chassures taille 42%`.
 
 ***
 
