@@ -152,7 +152,7 @@ Cette page offre la possibilité à l'utilisateur connecté de changer sa locali
 > Les principales fonctions exploitées :
 > * `changeLocalisation()` :
 > Pour modifier sa localisation.
-> * `changePassword` :
+> * `changePassword()` :
 > Pour modifier son mot de passe.
 > * `rmUser()` :
 > Pour supprimer les annonces de l'utilisateur, les images stockées dans le serveur puis son compte de la base de données.
