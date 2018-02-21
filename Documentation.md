@@ -14,6 +14,10 @@ URL du site : [https://tradint.dantran.fr](https://tradint.dantran.fr)
 ### Script SQL de création de la base de données
 [Voir le code source du script SQL.](https://github.com/MrDanao/tradint/blob/master/bdd_backup/sql_script_build_db_from_scratch.sql)   
 Ce script SQL met en place la base de données `tradint` sans données additionnelles.
+### PhpMyAdmin
+Pour visualiser la base de données `tradint` avec le droit SELECT seulement :   
+URL : [https://dantran.fr/phpmyadmin](https://dantran.fr/phpmyadmin)   
+Username & Password : `reviewtradint`
 ## Fonctions PHP
 >**Fichier concerné** : `includes/functions.php`
 >
