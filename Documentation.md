@@ -6,6 +6,8 @@ Ce site permet la vente, l'achat, l'échange et le don d'objets entre les étudi
 
 Le site est principalement codé en HTML, PHP, CSS (Bootstrap) et JavaScript.
 
+URL du site : [https://tradint.dantran.fr](https://tradint.dantran.fr)
+
 ## Base de données
 ### Schéma conceptuel
 ![schéma conceptuel de donnée](https://raw.githubusercontent.com/MrDanao/tradint/master/bdd_backup/schema.png)
